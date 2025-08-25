@@ -1,0 +1,6 @@
+# -------------------------
+# LOG RETRIEVAL & ANALYSIS
+# -------------------------
+
+alias flog="kubectl logs -f"
+alias sgrep="grep --color=always -i"

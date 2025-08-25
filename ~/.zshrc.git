@@ -1,0 +1,19 @@
+# --------------------
+# Git Helpers
+# --------------------
+
+alias gs='git status'
+alias ga='git add .'
+alias gcm='git commit -m'
+alias gp='git push'
+alias gpl='git pull'
+alias gpo='git push origin'
+alias gco='git checkout'
+
+# Create new branch
+function gnew() {
+  git checkout -b $1
+}
+
+# Quick log view
+alias glog='git log --oneline --graph --decorate --all'

@@ -1,0 +1,6 @@
+# --------------------
+# CI/CD HELPERS
+# --------------------
+
+alias gtag="git tag -a"
+alias gtags="git tag --sort=-creatordate | head -n 5"

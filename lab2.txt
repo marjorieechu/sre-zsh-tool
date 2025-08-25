@@ -1,0 +1,163 @@
+Perfect 🚀 let’s build you a modular Zsh setup that you can use on Windows (Git Bash/WSL).
+This will keep your configs neat, and you’ll load AWS, Kubernetes, or Git helpers only when you need them.
+
+📂 Folder & File Structure
+
+In your home directory (~), create:
+
+~/.zshrc                # main entrypoint
+~/.zshrc.aws            # AWS helpers
+~/.zshrc.k8s            # Kubernetes helpers
+~/.zshrc.git            # Git helpers
+~/.zshrc.extras         # Misc stuff (e.g., fun aliases, productivity)
+
+🔹 1. ~/.zshrc (main config)
+# --------------------
+# Main Zsh Config
+# --------------------
+
+# Set theme if using Oh My Zsh
+ZSH_THEME="agnoster"
+
+# Common aliases
+alias ll='ls -lah'
+alias gs='git status'
+
+# Functions to load profiles on demand
+function loadaws() {
+  source ~/.zshrc.aws
+  echo "AWS profile loaded ✅"
+}
+
+function loadk8s() {
+  source ~/.zshrc.k8s
+  echo "Kubernetes profile loaded ✅"
+}
+
+function loadgit() {
+  source ~/.zshrc.git
+  echo "Git profile loaded ✅"
+}
+
+function loadextras() {
+  source ~/.zshrc.extras
+  echo "Extras loaded 🎉"
+}
+
+# Optional: auto-load Git helpers by default
+[ -f ~/.zshrc.git ] && source ~/.zshrc.git
+
+🔹 2. ~/.zshrc.aws
+# --------------------
+# AWS Helpers
+# --------------------
+
+# Aliases
+alias awsls='aws s3 ls'
+alias awsec2='aws ec2 describe-instances --query "Reservations[*].Instances[*].[InstanceId,State.Name,Tags]" --output table'
+
+# Switch AWS profiles quickly
+function awsswitch() {
+  export AWS_PROFILE=$1
+  echo "Switched to AWS profile: $AWS_PROFILE"
+}
+
+# Assume IAM role
+function assume-role() {
+  ROLE_ARN=$1
+  SESSION_NAME=$2
+  CREDS=$(aws sts assume-role --role-arn "$ROLE_ARN" --role-session-name "$SESSION_NAME")
+  export AWS_ACCESS_KEY_ID=$(echo $CREDS | jq -r '.Credentials.AccessKeyId')
+  export AWS_SECRET_ACCESS_KEY=$(echo $CREDS | jq -r '.Credentials.SecretAccessKey')
+  export AWS_SESSION_TOKEN=$(echo $CREDS | jq -r '.Credentials.SessionToken')
+  echo "✅ Assumed role: $ROLE_ARN"
+}
+
+🔹 3. ~/.zshrc.k8s
+# --------------------
+# Kubernetes Helpers
+# --------------------
+
+alias k='kubectl'
+alias kctx='kubectl config use-context'
+alias kns='kubectl config set-context --current --namespace'
+
+# Get all pods quickly
+alias kpods='kubectl get pods -o wide'
+
+# Tail logs of a pod
+function klogs() {
+  kubectl logs -f $1
+}
+
+# Describe node/pod
+alias knodes='kubectl get nodes -o wide'
+alias kdesc='kubectl describe pod'
+
+🔹 4. ~/.zshrc.git
+# --------------------
+# Git Helpers
+# --------------------
+
+alias gs='git status'
+alias ga='git add .'
+alias gc='git commit -m'
+alias gp='git push'
+alias gpl='git pull'
+
+# Create new branch
+function gnew() {
+  git checkout -b $1
+}
+
+# Quick log view
+alias glog='git log --oneline --graph --decorate --all'
+
+🔹 5. ~/.zshrc.extras
+# --------------------
+# Extras & Productivity
+# --------------------
+
+# Timestamped directories
+function mkcd() {
+  mkdir -p "$1" && cd "$1"
+}
+
+# Open file in VS Code
+alias vsc='code .'
+
+# Quick search in files
+function fsearch() {
+  grep -R "$1" .
+}
+
+🔹 Usage
+
+After installing Zsh + Oh My Zsh:
+
+Open Zsh (zsh in terminal).
+
+To load AWS helpers:
+
+loadaws
+
+
+To switch AWS profiles:
+
+awsswitch my-dev-profile
+
+
+To load Kubernetes helpers:
+
+loadk8s
+
+
+To load Git helpers:
+
+loadgit
+
+
+✅ Now you have a modular SRE Zsh setup that works on Windows via Git Bash or WSL.
+You can keep expanding each file as you discover new aliases/functions.
+
+Would you like me to also show you how to auto-load specific profiles only when you enter a project folder (e.g., AWS helpers when you cd into your AWS IaC repo, K8s helpers when you enter your Helm repo)? That’s a killer trick for SRE workflows.

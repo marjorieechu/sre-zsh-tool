@@ -1,0 +1,52 @@
+# ------------------------------
+# AWS Helpers for SRE
+# ------------------------------
+
+# Default AWS region (override as needed)
+export AWS_DEFAULT_REGION=us-east-1
+
+# Quick profile switcher
+function awsprofile() {
+  export AWS_PROFILE=$1
+  echo "Switched to AWS profile: $AWS_PROFILE"
+}
+
+# Show current identity
+alias awswho="aws sts get-caller-identity"
+
+# EC2 Helpers
+alias awsec2="aws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId' --output table"
+alias awsec2running="aws ec2 describe-instances --filters Name=instance-state-name,Values=running --query 'Reservations[].Instances[].{ID:Instances[].InstanceId,State:Instances[].State.Name,AZ:Instances[].Placement.AvailabilityZone}' --output table"
+
+# S3 Helpers
+alias awss3="aws s3 ls"
+alias awss3buckets="aws s3api list-buckets --query 'Buckets[].Name' --output table"
+alias awss3sync="aws s3 sync"
+
+# IAM Helpers
+alias awsiamusers="aws iam list-users --query 'Users[].UserName' --output table"
+alias awsiamroles="aws iam list-roles --query 'Roles[].RoleName' --output table"
+
+# CloudWatch Helpers
+alias awscwlogs="aws logs describe-log-groups --query 'logGroups[].logGroupName' --output table"
+function awscwlog() {
+  aws logs get-log-events --log-group-name $1 --log-stream-name $2 --limit 20
+}
+
+# Lambda Helpers
+alias awslambdas="aws lambda list-functions --query 'Functions[].FunctionName' --output table"
+function awsinvokelambda() {
+  aws lambda invoke --function-name $1 response.json && cat response.json
+}
+
+# DynamoDB Helpers
+alias awsdynamotables="aws dynamodb list-tables --output table"
+function awsdynamodescribe() {
+  aws dynamodb describe-table --table-name $1
+}
+
+# EKS Helpers
+alias awseks="aws eks list-clusters --output table"
+function awseksget() {
+  aws eks update-kubeconfig --name $1 --region ${AWS_DEFAULT_REGION}
+}

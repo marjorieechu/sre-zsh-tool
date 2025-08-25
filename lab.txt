@@ -1,0 +1,33 @@
+put marj.zshrc inside your ~/.zshrc file
+
+How to use ZSH on windows
+Enable WSL: Open PowerShell as Administrator and run: wsl --install. Restart if prompted
+
+Open Ubuntu
+After reboot, open Start Menu → Ubuntu (this is your Linux terminal).
+First run will ask you to create a Linux username and password.
+You are now inside a Linux shell running Bash.
+
+Install Zsh: Inside Ubuntu terminal, run:
+sudo apt update
+sudo apt install zsh -y
+
+Make Zsh your default (optional)
+chsh -s $(which zsh)
+
+
+Logout/reopen Ubuntu → now you’re in Zsh automatically.
+You can still type bash to switch back if needed.
+
+Create Your ~/.zshrc File
+The file is where you put your customizations.
+
+Create it: touch ~/.zshrc
+Open it in an editor (pick one):
+vim ~/.zshrc
+
+or
+
+code ~/.zshrc   # if VSCode is installed
+Paste in your SRE automation (aliases, functions, exports).
+Reload the file: source ~/.zshrc

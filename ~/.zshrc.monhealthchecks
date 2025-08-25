@@ -1,0 +1,17 @@
+# ---------------------------
+# MONITORING & HEALTH CHECKS
+# ---------------------------
+
+function check_services() {
+  echo "Checking critical services..."
+  systemctl is-active docker kubelet vault || true
+}
+
+function cluster_health() {
+  echo "=== Nodes ==="
+  kubectl get nodes -o wide
+  echo "=== Non-Running Pods ==="
+  kubectl get pods -A --field-selector=status.phase!=Running
+  echo "=== Node Metrics ==="
+  kubectl top nodes
+}

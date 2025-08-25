@@ -1,0 +1,19 @@
+# --------------------
+# Kubernetes Helpers
+# --------------------
+
+alias k='kubectl'
+alias kctx='kubectl config use-context'
+alias kns='kubectl config set-context --current --namespace'
+
+# Get all pods quickly
+alias kpods='kubectl get pods -o wide'
+
+# Tail logs of a pod
+function klogs() {
+  kubectl logs -f $1
+}
+
+# Describe node/pod
+alias knodes='kubectl get nodes -o wide'
+alias kdesc='kubectl describe pod'

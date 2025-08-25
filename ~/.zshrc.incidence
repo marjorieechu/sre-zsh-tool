@@ -1,0 +1,12 @@
+# ------------------------------
+# INCIDENCE RESPONSE HELPERS
+# ------------------------------
+
+function kdebug() {
+  echo "=== Pods in all namespaces ==="
+  kubectl get pods -A
+  echo "=== Top Nodes ==="
+  kubectl top nodes
+  echo "=== Pod Describe ($1) ==="
+  kubectl describe pod $1
+}

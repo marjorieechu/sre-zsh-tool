@@ -1,0 +1,76 @@
+# --------------------
+# Docker Shortcuts
+# --------------------
+
+# List containers (clean table)
+alias dps="docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'"
+
+# List all containers (running + stopped)
+alias dpsa="docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'"
+
+# List images
+alias dimages="docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'"
+
+# Show logs (follow)
+alias dlog="docker logs -f"
+
+# Jump inside a running container
+alias dexec="docker exec -it"
+
+# Stop all running containers
+alias dstop="docker stop \$(docker ps -q)"
+
+# Remove all stopped containers
+alias drm="docker rm \$(docker ps -aq)"
+
+# Remove all dangling images
+alias drmi="docker rmi \$(docker images -f 'dangling=true' -q)"
+
+# Clean everything (careful!)
+alias dclean="docker system prune -af --volumes"
+
+# Free disk space (list docker disk usage)
+alias ddu="docker system df"
+
+# Restart container
+alias drestart="docker restart"
+
+# Inspect container
+alias dinspect="docker inspect"
+
+# --------------------
+# Docker Compose Shortcuts
+# --------------------
+
+# Bring services up (detached)
+alias dcu="docker compose up -d"
+
+# Bring services down
+alias dcd="docker compose down"
+
+# Restart services
+alias dcr="docker compose restart"
+
+# View logs (follow)
+alias dcl="docker compose logs -f"
+
+# Build images
+alias dcb="docker compose build"
+
+# Stop services
+alias dcs="docker compose stop"
+
+# List running services
+alias dcp="docker compose ps"
+
+# Run one-off command (service exec)
+alias dce="docker compose exec"
+
+# Tail logs for a specific service
+function dclg() {
+  if [ -z "$1" ]; then
+    echo "Usage: dclg <service_name>"
+  else
+    docker compose logs -f "$1"
+  fi
+}

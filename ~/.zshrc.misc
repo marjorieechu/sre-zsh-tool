@@ -1,0 +1,21 @@
+# --------------------
+# Extras & Productivity
+# --------------------
+
+# Timestamped directories
+function mkcd() {
+  mkdir -p "$1" && cd "$1"
+}
+
+# Open file in VS Code
+alias vsc='code .'
+
+# Quick search in files
+function fsearch() {
+  grep -R "$1" .
+}
+
+# PROVISIONING & CLEANUP
+alias kclean="kubectl delete pods --field-selector=status.phase=Failed"
+alias dstop="docker stop $(docker ps -q)"
+alias drm="docker rm $(docker ps -aq)"
